@@ -10,7 +10,7 @@ import csv
 # ==================================
 # CONFIGURATION
 # ==================================
-MODEL_PATH = "saved_models/best_brain_tumor_model.keras"
+MODEL_PATH = "Saved_model/best_brain_tumor_model.keras"
 JSON_PATH = "class_indices.json"
 TEST_FOLDER = r"C:\Users\DELL\OneDrive\Desktop\python_project\BrainTumorDataset\New2"
 
