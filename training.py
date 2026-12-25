@@ -18,7 +18,7 @@ val_path = r"C:\Users\DELL\OneDrive\Desktop\python_project\BrainTumorDataset\dat
 IMG_SIZE = 224
 BATCH_SIZE = 16
 EPOCHS = 20
-MODEL_DIR = "saved_models"
+MODEL_DIR = "Saved_model"
 os.makedirs(MODEL_DIR, exist_ok=True)
 
 # ==================================
