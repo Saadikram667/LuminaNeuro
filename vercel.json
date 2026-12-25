@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "rewrites": [{ "source": "/predict", "destination": "/api/predict" }],
+  "functions": { "api/predict.py": { "includeFiles": "model/**" } }
+}
