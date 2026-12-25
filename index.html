@@ -179,13 +179,33 @@
     let selectedFile = null;
 
     // 2. The Dev Auto-Fill Button
-    function autoFill() {
+    async function autoFill() {
         document.getElementById('inp-id').value = "ID-8492-XRAY";
         document.getElementById('inp-fullname').value = "Jane Doe";
         document.getElementById('inp-dob').value = "1985-04-12";
         document.getElementById('inp-gender').value = "Female";
         
-        selectedFile = new File(["mock content"], "scan_matrix_001.dcm", { type: "image/dcm" });
+        // Draw a synthetic sample so the demo works without a file. It is not a real MRI scan.
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 224;
+        const ctx = canvas.getContext('2d');
+        const oval = (x, y, rx, ry, color) => {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+        };
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, 224, 224);
+        oval(112, 112, 82, 99, '#b0b0b0');
+        oval(112, 112, 75, 92, '#777');
+        oval(100, 112, 7, 26, '#333');
+        oval(124, 112, 7, 26, '#333');
+        oval(145, 88, 16, 16, '#ddd');
+        localStorage.setItem('mri_image_data', canvas.toDataURL('image/png'));
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        selectedFile = new File([blob], "synthetic_sample.png", { type: "image/png" });
         document.getElementById('prev-name').textContent = selectedFile.name;
         document.getElementById('dropzone').classList.add('uploaded');
         document.getElementById('data-stream').innerHTML += `<br>> DATASET_LOADED: ${selectedFile.name}`;
