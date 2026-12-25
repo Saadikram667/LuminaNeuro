@@ -34,7 +34,8 @@ By running incoming MRI matrices through a custom-trained deep learning model, L
 
 * **Python 3:** Core server logic.
 * **Flask:** Lightweight API framework routing the frontend UI to the deep learning model.
-* **TensorFlow / Keras:** Handles the image preprocessing, tensor normalization, and model prediction.
+* **TensorFlow / Keras:** Used to train the model and to run it locally (`app.py`).
+* **ONNX Runtime:** Runs the same model, exported to ONNX (`model/best_brain_tumor_model.onnx`), in the Vercel deployment (`api/predict.py`). TensorFlow is too large for a Vercel function.
 * **Pillow (PIL) & NumPy:** In-memory image processing and array conversion.
 
 ### Frontend
@@ -60,13 +61,14 @@ cd LuminaNeuro
 
 ```bash
 pip install -r requirements.txt
+pip install tensorflow
 
 ```
 
-*(Requires: `flask`, `tensorflow`, `numpy`, `pillow`)*
+*(`requirements.txt` lists only what the Vercel deployment needs: `flask`, `onnxruntime`, `numpy`, `pillow`. Running `app.py` locally additionally needs `tensorflow`.)*
 
 **3. Check the model file**
-The trained model is included at `Saved_model/best_brain_tumor_model.keras`.
+The trained Keras model used by `app.py` is at `Saved_model/best_brain_tumor_model.keras`. The Vercel deployment uses its ONNX export at `model/best_brain_tumor_model.onnx`.
 
 **4. Start the Application**
 
@@ -78,6 +80,29 @@ python app.py
 **5. Launch the UI**
 Open your web browser and navigate to:
 `http://127.0.0.1:5000`
+
+---
+
+## ▲ Deploy on Vercel
+
+The repo is ready to deploy as is: the HTML pages and video are served as static files, and `api/predict.py` is a Python function that runs the ONNX model. `vercel.json` rewrites `/predict` to it, so the frontend needs no changes. `.vercelignore` keeps `app.py`, the Keras model, and the training scripts out of the deployment.
+
+**Option A: from GitHub (auto-deploys on every push)**
+Import the repository at [vercel.com/new](https://vercel.com/new). Set **Framework Preset** to **Other** and leave the build settings empty.
+
+**Option B: from the CLI**
+
+```bash
+npm i -g vercel
+vercel --prod
+
+```
+
+**Notes**
+
+* Vercel limits request bodies to about 4.5 MB, so very large MRI uploads will fail.
+* The first request after a period of inactivity is slower while the model loads.
+* If you retrain the model, re-export it to ONNX and replace `model/best_brain_tumor_model.onnx`, or the deployment will keep serving the old one.
 
 ---
 
