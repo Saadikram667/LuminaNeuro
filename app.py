@@ -12,7 +12,7 @@ app = Flask(__name__, template_folder='.', static_folder='', static_url_path='')
 
 # 2. Load Model
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "saved_models", "best_brain_tumor_model.keras")
+MODEL_PATH = os.path.join(BASE_DIR, "Saved_model", "best_brain_tumor_model.keras")
 
 print("Loading ML model... Please wait.")
 model = load_model(MODEL_PATH)
