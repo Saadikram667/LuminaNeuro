@@ -4,6 +4,8 @@
 
 **Built for Code-Storm 26**
 
+**Live demo:** https://brain-tumor-detection-weld-one.vercel.app/
+
 > Student hackathon prototype. Not a medical device and not for diagnosis or clinical use.
 
 ## 📌 The Problem
