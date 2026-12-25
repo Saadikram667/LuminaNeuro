@@ -4,6 +4,8 @@
 
 **Built for Code-Storm 26**
 
+> Student hackathon prototype. Not a medical device and not for diagnosis or clinical use.
+
 ## 📌 The Problem
 
 Emergency rooms and radiology departments capture thousands of MRI scans daily, creating a fatal bottleneck: humans have to read them sequentially. When a patient arrives with a fast-growing Glioblastoma, waiting days in a standard queue for a radiologist to review their file can be the difference between life and death. The current system is reactive.
@@ -20,7 +22,7 @@ By running incoming MRI matrices through a custom-trained deep learning model, L
 
 * **⚡ Deep Learning Core:** Powered by a fine-tuned Convolutional Neural Network (EfficientNet architecture) that classifies scans into four categories (Glioma, Meningioma, Pituitary, or Nominal) with extremely high confidence.
 * **🔴 Dynamic UI Engine:** A dependency-free, vanilla JavaScript frontend that reads the AI's output and dynamically recolors the entire DOM in real-time. Healthy scans maintain a clinical Teal, while detected anomalies trigger a Crimson Red critical alert state.
-* **🎯 CSS-Rendered Thermal Heatmap:** If a tumor is detected, the system dynamically generates a targeted, non-destructive CSS-blended thermal/radar overlay directly on the uploaded MRI to highlight potential areas of interest.
+* **🎯 Highlight Overlay:** When a tumor is predicted, the result page places a decorative CSS glow over the scan. It sits at a fixed position and does not show where the model is looking.
 * **📄 Export to EMR:** A built-in, one-click PDF generation tool that converts the web dashboard into a standardized medical report ready for the patient's Electronic Medical Record (EMR).
 * **🛠️ Developer Auto-Fill:** A built-in dev toggle that instantly populates the matrix with mock data for rapid presentation and testing.
 
@@ -49,7 +51,7 @@ To run LuminaNeuro locally on your machine:
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/LuminaNeuro.git
+git clone https://github.com/Saadikram667/LuminaNeuro.git
 cd LuminaNeuro
 
 ```
@@ -63,9 +65,8 @@ pip install -r requirements.txt
 
 *(Requires: `flask`, `tensorflow`, `numpy`, `pillow`)*
 
-**3. Add the AI Model**
-Ensure your trained model file (`best_brain_tumor_model.keras`) is placed inside the `saved_models` directory:
-`LuminaNeuro/saved_models/best_brain_tumor_model.keras`
+**3. Check the model file**
+The trained model is included at `Saved_model/best_brain_tumor_model.keras`.
 
 **4. Start the Application**
 
